@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Open in Outlook</title>
+<style>
+body{margin:0;background:#edf4fb;color:#102b48;font:17px/1.5 system-ui;display:grid;place-items:center;min-height:100svh}
+main{margin:20px;background:white;max-width:360px;padding:32px;border-radius:22px;box-shadow:0 10px 40px #16385812}
+h1{font-size:25px;margin:0}p{color:#425873}a{background:#075eb9;color:white;text-decoration:none;font-weight:600;padding:14px;border-radius:12px;text-align:center}a:not([hidden]){display:block}
+</style>
+<main>
+<h1>Open in Outlook</h1>
+<p id="status">Launcher ready. Use a link from a task card to open an email.</p>
+<a hidden id="open">Open in Outlook</a>
+</main>
+<script>
+function launch(){
+ const button=document.querySelector('#open'), message=document.querySelector('#status');
+ button.hidden=true;
+ button.removeAttribute('href');
+ let id='';
+ try{id=decodeURIComponent(location.hash.slice(1))}catch{}
+ if(!/^[A-Za-z0-9_+\/-]{16,2048}={0,2}$/.test(id)){
+   message.textContent=location.hash?'Invalid message link. Check that you copied the entire link.':'Launcher ready. Use a link from a task card to open an email.';
+   return;
+ }
+ button.href='ms-outlook://emails/message/open?restID='+encodeURIComponent(id).replace(/%3D/g,'=');
+ button.hidden=false;
+ message.textContent='If Outlook doesn’t open automatically, tap below. If needed, open this page in Safari and try again.';
+ location.assign(button.href);
+}
+window.addEventListener('hashchange',launch);
+launch();
+</script>
+</html>
