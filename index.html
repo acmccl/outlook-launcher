@@ -26,6 +26,18 @@ function launch(){
    message.textContent=location.hash?'Invalid message link. Check that you copied the entire link.':'Launcher ready. Use a link from a task card to open an email.';
    return;
  }
+ const desktop=/Macintosh|Mac OS X|Windows NT|CrOS|X11/i.test(navigator.userAgent)
+   && !/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)
+   && !(/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints>1);
+ if(desktop){
+   const item=id.replace(/-/g,'+').replace(/_/g,'/');
+   button.href='https://outlook.office365.com/owa/?ItemID='+encodeURIComponent(item)+'&exvsurl=1&viewmodel=ReadMessageItem';
+   button.textContent='Open Outlook on the web';
+   button.hidden=false;
+   message.textContent='Opening your email in Outlook on the web. If asked, sign in with your work account.';
+   location.replace(button.href);
+   return;
+ }
  button.href='ms-outlook://emails/message/open?restID='+encodeURIComponent(id).replace(/%3D/g,'=');
  button.hidden=false;
  message.textContent='If Outlook doesn’t open automatically, tap below. If needed, open this page in Safari and try again.';
